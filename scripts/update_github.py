@@ -62,7 +62,7 @@ def overall_languages():
     tok = os.environ.get("PROFILE_TOKEN") or (token() if os.environ.get("WITH_PRIVATE") else None)
     private = bool(tok)
     tok = tok or token()
-    totals, page, n = {}, 1, 0
+    totals, page, n, saw_private = {}, 1, 0, False
     path = "/user/repos?affiliation=owner" if private else f"/users/{USER}/repos?type=owner"
     while True:
         batch = rest(f"{path}&per_page=100&page={page}" if "?" in path else f"{path}?per_page=100&page={page}", tok)
@@ -70,13 +70,14 @@ def overall_languages():
         for r in batch:
             if r["fork"]: continue
             if not private and r.get("private"): continue
+            saw_private = saw_private or bool(r.get("private"))
             n += 1
             try:
                 for k, v in rest(f"/repos/{r['full_name']}/languages", tok).items(): totals[k] = totals.get(k, 0) + v
             except Exception:
                 pass
         page += 1
-    return {"repos": n, "bytes": totals, "live": True, "private": private}
+    return {"repos": n, "bytes": totals, "live": True, "private": saw_private}
 
 cc = fetch()
 LANG = overall_languages()

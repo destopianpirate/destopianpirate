@@ -116,6 +116,9 @@ def quest(i, q):
           f'<text x="{W-8}" y="{H-34}" text-anchor="end" font-family="{SANS}" font-size="{190 if i < 9 else 160}" font-weight="800" fill="url(#nf)" letter-spacing="-6">{i+1:02d}</text>')
     LC = {"TypeScript":"#3178C6","JavaScript":"#F7DF1E","Python":"#3776AB","HTML":"#E34F26","CSS":"#8A63D2","Jupyter Notebook":"#DA5B0B","Kotlin":"#A97BFF","Swift":"#F05138","SCSS":"#C6538C","Shell":"#89E051","Dockerfile":"#4B6C7A"}
     LD = LIVE_LANGS.get(name, {})
+    if not LD:
+        print('no language data for a card; keeping its existing image')
+        return
     tot = sum(LD.values()) or 1
     items = sorted(LD.items(), key=lambda x: -x[1])
     top = [(k, v) for k, v in items if v / tot >= .02][:5]
