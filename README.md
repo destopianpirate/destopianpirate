@@ -36,13 +36,5 @@
 <p align="center"><img src="assets/h-skills.svg" width="100%" alt="02 Skill inventory"/></p>
 <p align="center"><img src="assets/skills.svg" width="100%" alt="Languages, frameworks, databases, AI and cloud tools"/></p>
 
-<p align="center"><img src="assets/h-contact.svg" width="100%" alt="03 Summon"/></p>
-<p align="center">
-  <a href="https://destopianpirate.github.io"><img src="assets/btn-portfolio.svg" height="64" alt="Portfolio"/></a>
-  <a href="https://github.com/destopianpirate"><img src="assets/btn-github.svg" height="64" alt="GitHub"/></a>
-  <a href="mailto:ayushspna4040@gmail.com"><img src="assets/btn-gmail.svg" height="64" alt="Gmail"/></a>
-  <a href="https://linkedin.com/in/ayushxphoenix"><img src="assets/btn-linkedin.svg" height="64" alt="LinkedIn"/></a>
-</p>
-
-<p align="center"><img src="assets/h-live.svg" width="100%" alt="04 Live from GitHub"/></p>
-<p align="center"><img src="assets/github.svg" width="100%" alt="Live GitHub data: repos, followers, stars, languages and latest pushes"/></p>
+<p align="center"><img src="assets/h-live.svg" width="100%" alt="03 Live activity"/></p>
+<p align="center"><img src="assets/github.svg" width="100%" alt="Live GitHub contributions: commits, pull requests, issues, streaks, daily speed-line sun chart and weekly pulse"/></p>
