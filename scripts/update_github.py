@@ -30,7 +30,7 @@ def token():
 QUERY = """query($login:String!){user(login:$login){contributionsCollection{
 totalCommitContributions totalIssueContributions totalPullRequestContributions
 totalPullRequestReviewContributions totalRepositoryContributions
-contributionCalendar{totalContributions weeks{contributionDays{date contributionCount}}}}}}"""
+contributionCalendar{totalContributions weeks{contributionDays{date contributionCount weekday}}}}}}"""
 
 def fetch():
     req = urllib.request.Request("https://api.github.com/graphql",
@@ -58,7 +58,7 @@ for c in (counts[:-1] if counts and counts[-1] == 0 else counts)[::-1]:
     if not c: break
     streak += 1
 
-W, H = 900, 640
+W, H = 900, 676
 dots = f'<pattern id="dots" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle cx="2" cy="2" r="1.1" fill="{PAPER}" opacity=".16"/></pattern>'
 b = f'<rect width="{W}" height="{H}" fill="{INK}"/><rect width="{W}" height="{H}" fill="url(#dots)"/>'
 b += f'<rect x="4" y="4" width="{W-8}" height="{H-8}" fill="none" stroke="{PAPER}" stroke-width="3"/>'
@@ -92,46 +92,76 @@ for i, (date, _) in enumerate(days):
     b += f'<text x="{x:.0f}" y="{y+3:.0f}" text-anchor="middle" font-family="{F}" font-size="9" font-weight="700" fill="{GREY}" letter-spacing="1">{name}</text>'
 b += f'<text x="{cx}" y="{cy+4}" text-anchor="middle" font-family="{F}" font-weight="800" font-size="30" fill="{PAPER}">{cal["totalContributions"]}</text>'
 b += f'<text x="{cx}" y="{cy+22}" text-anchor="middle" font-family="{F}" font-weight="700" font-size="8.5" fill="{PAPER}" letter-spacing="2">CONTRIBUTIONS</text>'
-b += f'<text x="{cx}" y="{cy-22}" text-anchor="middle" font-family="{F}" font-weight="700" font-size="8.5" fill="{PAPER}" letter-spacing="2">LAST 365 DAYS</text>'
+b += f'<text x="{cx}" y="{cy-22}" text-anchor="middle" font-family="{F}" font-weight="700" font-size="8.5" fill="{PAPER}" letter-spacing="2">LAST 12 MONTHS</text>'
 
 # ---- stat tiles ----
-tiles = [("COMMITS", cc["totalCommitContributions"]), ("PULL REQUESTS", cc["totalPullRequestContributions"]), ("ISSUES", cc["totalIssueContributions"]),
-         ("PR REVIEWS", cc["totalPullRequestReviewContributions"]), ("NEW REPOS", cc["totalRepositoryContributions"]), ("ACTIVE DAYS", active),
+tiles = [("COMMITS", cc["totalCommitContributions"]), ("PULL REQUESTS", cc["totalPullRequestContributions"]), ("ACTIVE DAYS", active),
          ("CURRENT STREAK", streak), ("LONGEST STREAK", longest), ("BEST DAY", best)]
-tx0, ty0, tw, th, g = 490, 34, 124, 92, 10
+tw, th, g = 124, 112, 10
+tx0 = 490; ty0 = cy - (2 * th + g) // 2 - 18
 for i, (lab, val) in enumerate(tiles):
     x = tx0 + (i % 3) * (tw + g); y = ty0 + (i // 3) * (th + g)
-    b += f'<rect x="{x}" y="{y}" width="{tw}" height="{th}" fill="{PANEL}" stroke="{DIM}" stroke-width="2"/><rect x="{x}" y="{y}" width="6" height="{th}" fill="{RED if i < 6 else GOLD}"/>'
-    b += f'<text x="{x+20}" y="{y+52}" font-family="{F}" font-weight="800" font-size="34" fill="{GOLD if i < 6 else PAPER}">{val}</text>'
-    b += f'<text x="{x+20}" y="{y+75}" font-family="{F}" font-weight="700" font-size="9" fill="{GREY}" letter-spacing="0.8">{lab}</text>'
+    b += f'<rect x="{x}" y="{y}" width="{tw}" height="{th}" fill="{PANEL}" stroke="{DIM}" stroke-width="2"/><rect x="{x}" y="{y}" width="6" height="{th}" fill="{RED if i < 3 else GOLD}"/>'
+    b += f'<text x="{x+20}" y="{y+64}" font-family="{F}" font-weight="800" font-size="40" fill="{GOLD if i < 3 else PAPER}">{val}</text>'
+    b += f'<text x="{x+20}" y="{y+90}" font-family="{F}" font-weight="700" font-size="9" fill="{GREY}" letter-spacing="0.8">{lab}</text>'
 bd = datetime.strptime(best_date, "%Y-%m-%d").strftime("%d %b %Y").upper()
-b += f'<text x="{tx0}" y="{ty0+3*(th+g)+16}" font-family="{F}" font-weight="700" font-size="10.5" fill="{GREY}" letter-spacing="1.5">PEAK: {best} CONTRIBUTIONS ON {bd}</text>'
-b += f'<text x="{tx0}" y="{ty0+3*(th+g)+36}" font-family="{F}" font-weight="700" font-size="10.5" fill="{GREY}" letter-spacing="1.5">RAYS = DAYS  /  LONGER = MORE ACTIVITY</text>'
+yy = ty0 + 2 * th + g + 26
+b += f'<text x="{tx0}" y="{yy}" font-family="{F}" font-weight="700" font-size="10.5" fill="{GREY}" letter-spacing="1.5">PEAK: {best} CONTRIBUTIONS ON {bd}</text>'
+b += f'<text x="{tx0}" y="{yy+20}" font-family="{F}" font-weight="700" font-size="10.5" fill="{GREY}" letter-spacing="1.5">OUTER RING: ONE RAY PER DAY, LONGER = MORE</text>'
 
-# ---- seismograph of weekly totals ----
-sy0, sh = 470, 130
-base = sy0 + sh / 2
-wk = [sum(w) for w in weeks]
-wmax = max(wk) or 1
-x0, x1 = 34, W - 34
-step = (x1 - x0) / (len(wk) - 1)
-pts = []
-for i, v in enumerate(wk):
-    x = x0 + i * step
-    amp = (v / wmax) * (sh / 2 - 12)
-    pts.append((x, base - amp)); pts.append((x + step / 2, base + amp * 0.75))
-path = "M " + " L ".join(f"{x:.1f},{y:.1f}" for x, y in pts)
-b += f'<text x="34" y="{sy0-8}" font-family="{F}" font-weight="700" font-size="11" fill="{RED}" letter-spacing="3">WEEKLY PULSE</text>'
-b += f'<text x="{W-34}" y="{sy0-8}" text-anchor="end" font-family="{F}" font-weight="700" font-size="10" fill="{GREY}" letter-spacing="1.5">PEAK WEEK: {wmax}</text>'
-b += f'<rect x="{x0}" y="{sy0}" width="{x1-x0}" height="{sh}" fill="{PANEL}" stroke="{DIM}" stroke-width="2"/>'
-for k in range(1, 6):
-    b += f'<line x1="{x0}" y1="{sy0+k*sh/6:.0f}" x2="{x1}" y2="{sy0+k*sh/6:.0f}" stroke="{DIM}" stroke-width="1" opacity=".6"/>'
-b += f'<line x1="{x0}" y1="{base}" x2="{x1}" y2="{base}" stroke="{RED}" stroke-width="1.5" opacity=".6"/>'
-b += f'<path d="{path}" fill="none" stroke="{GOLD}" stroke-width="2" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="0"><animate attributeName="stroke-dashoffset" from="1" to="0" dur="3s"/></path>'
-b += f'<rect x="{x0}" y="{sy0}" width="3" height="{sh}" fill="{RED}" opacity=".9"><animate attributeName="x" from="{x0}" to="{x1-3}" dur="7s" repeatCount="indefinite"/></rect>'
+# ---- diamond calendar: every one of the 365 days ----
+nz = sorted(c for c in counts if c)
+def q(f): return nz[min(len(nz) - 1, int(len(nz) * f))] if nz else 1
+t1, t2, t3 = q(.25), q(.5), q(.8)
+def level(c): return 0 if not c else 1 if c <= t1 else 2 if c <= t2 else 3 if c <= t3 else 4
+cx0, cy0, p = 66, 520, 14.6
+b += f'<text x="34" y="478" font-family="{F}" font-weight="700" font-size="11" fill="{RED}" letter-spacing="3">EVERY DAY, ONE DIAMOND</text>'
+b += f'<text x="{W-34}" y="478" text-anchor="end" font-family="{F}" font-weight="700" font-size="10" fill="{GREY}" letter-spacing="1.5">BIGGER AND BRIGHTER = MORE COMMITS</text>'
+for r, lab in ((1, "MON"), (3, "WED"), (5, "FRI")):
+    b += f'<text x="34" y="{cy0 + r*p + 3:.0f}" font-family="{F}" font-weight="700" font-size="8.5" fill="{GREY}" letter-spacing="1">{lab}</text>'
+last_m = None; last_wi = -9
+for wi, wkdays in enumerate(cal["weeks"]):
+    first = wkdays["contributionDays"][0]
+    m = first["date"][5:7]
+    if m != last_m and first["date"][8:] <= "14" or (wi == 0):
+        if m != last_m and wi - last_wi >= 3:
+            last_wi = wi
+            nm = datetime.strptime(first["date"], "%Y-%m-%d").strftime("%b").upper()
+            b += f'<text x="{cx0 + wi*p - 6:.0f}" y="{cy0 - 14}" font-family="{F}" font-weight="700" font-size="9" fill="{GREY}" letter-spacing="1">{nm}</text>'
+        last_m = m
+    for d in wkdays["contributionDays"]:
+        c = d["contributionCount"]; lv = level(c)
+        x = cx0 + wi * p; y = cy0 + d["weekday"] * p
+        delay = f"{wi * 0.035:.2f}s"
+        fade = f'<animate attributeName="opacity" from="0" to="1" dur=".4s" begin="{delay}"/>'
+        if lv == 0:
+            b += f'<circle cx="{x:.1f}" cy="{y:.1f}" r="1.3" fill="{DIM}">{fade}</circle>'
+            continue
+        h = [0, 3.0, 4.4, 5.8, 7.2][lv]
+        col = [DIM, RED, RED, GOLD, PAPER][lv]
+        op = [1, .55, 1, 1, 1][lv]
+        b += f'<polygon points="{x:.1f},{y-h:.1f} {x+h:.1f},{y:.1f} {x:.1f},{y+h:.1f} {x-h:.1f},{y:.1f}" fill="{col}" opacity="{op}">{fade}</polygon>'
+        if lv == 4:
+            b += (f'<polygon points="{x:.1f},{y-h-3:.1f} {x+h+3:.1f},{y:.1f} {x:.1f},{y+h+3:.1f} {x-h-3:.1f},{y:.1f}" fill="none" stroke="{GOLD}" stroke-width="1">'
+                  f'<animate attributeName="opacity" values=".9;0;.9" dur="3s" begin="{(wi % 8) * 0.35:.2f}s" repeatCount="indefinite"/></polygon>')
+# today marker
+td = cal["weeks"][-1]["contributionDays"][-1]
+tx_, ty_ = cx0 + (len(cal["weeks"]) - 1) * p, cy0 + td["weekday"] * p
+b += f'<rect x="{tx_-9:.1f}" y="{ty_-9:.1f}" width="18" height="18" fill="none" stroke="{RED}" stroke-width="1.5"><animate attributeName="opacity" values="1;0;1" dur="1.6s" repeatCount="indefinite"/></rect>'
+# legend
+lx = W - 34 - 150
+b += f'<text x="{lx}" y="{cy0 + 7*p + 18:.0f}" font-family="{F}" font-weight="700" font-size="9" fill="{GREY}" letter-spacing="1">LESS</text>'
+for k in range(5):
+    x = lx + 40 + k * 17; y = cy0 + 7 * p + 15
+    if k == 0: b += f'<circle cx="{x}" cy="{y}" r="1.6" fill="{DIM}"/>'
+    else:
+        h = [0, 3.0, 4.4, 5.8, 7.2][k]; col = [DIM, RED, RED, GOLD, PAPER][k]
+        b += f'<polygon points="{x},{y-h} {x+h},{y} {x},{y+h} {x-h},{y}" fill="{col}" opacity="{[1,.55,1,1,1][k]}"/>'
+b += f'<text x="{lx + 40 + 5*17 + 2}" y="{cy0 + 7*p + 18:.0f}" font-family="{F}" font-weight="700" font-size="9" fill="{GREY}" letter-spacing="1">MORE</text>'
+b += f'<text x="34" y="{cy0 + 7*p + 18:.0f}" font-family="{F}" font-weight="700" font-size="9" fill="{GREY}" letter-spacing="1">LAST 12 MONTHS  /  {active} ACTIVE DAYS</text>'
 
 stamp = datetime.now(timezone.utc).strftime("%d %b %Y %H:%M UTC").upper()
-b += f'<text x="{W-34}" y="{H-14}" text-anchor="end" font-family="{F}" font-weight="600" font-size="9.5" fill="{GREY}" letter-spacing="1.5">SOURCE: GITHUB GRAPHQL API  /  UPDATED {stamp}</text>'
+b += f'<text x="{W-34}" y="{H-16}" text-anchor="end" font-family="{F}" font-weight="600" font-size="9.5" fill="{GREY}" letter-spacing="1.5">SOURCE: GITHUB GRAPHQL API  /  UPDATED {stamp}</text>'
 
 svg = f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="Live GitHub contribution chart"><defs>{FONTCSS}{dots}</defs>{b}</svg>'
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
