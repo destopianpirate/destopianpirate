@@ -23,8 +23,6 @@
 <picture><source media="(prefers-color-scheme: light)" srcset="assets/quest-10-light.svg"><img src="assets/quest-10.svg" width="49%" alt="RoadGuard AI"/></picture>
 </p>
 
-<p align="center"><picture><source media="(prefers-color-scheme: light)" srcset="assets/h-skills-light.svg"><img src="assets/h-skills.svg" width="100%" alt="02 Tech stack"/></picture></p>
 <p align="center"><picture><source media="(prefers-color-scheme: light)" srcset="assets/skills-light.svg"><img src="assets/skills.svg" width="100%" alt="Languages, frameworks, databases, AI and cloud tools"/></picture></p>
 
-<p align="center"><picture><source media="(prefers-color-scheme: light)" srcset="assets/h-live-light.svg"><img src="assets/h-live.svg" width="100%" alt="03 GitHub activity"/></picture></p>
 <p align="center"><picture><source media="(prefers-color-scheme: light)" srcset="assets/github-light.svg"><img src="assets/github.svg" width="100%" alt="Live GitHub contributions: commits, pull requests, issues, streaks, ring chart and daily contribution bars"/></picture></p>

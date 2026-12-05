@@ -98,6 +98,7 @@ for c in (counts[:-1] if counts and counts[-1] == 0 else counts)[::-1]:
     streak += 1
 
 W, H = 900, 1010
+HDR = 70
 dots = f'<pattern id="dots" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle cx="2" cy="2" r="1.1" fill="{PAPER}" opacity=".16"/></pattern>'
 b = f'<rect width="{W}" height="{H}" fill="{INK}"/><rect width="{W}" height="{H}" fill="url(#dots)"/>'
 b += f'<rect x="4" y="4" width="{W-8}" height="{H-8}" fill="none" stroke="{PAPER}" stroke-width="3"/>'
@@ -114,7 +115,7 @@ for i, (date, c) in enumerate(days):
     x2, y2 = cx + (r0 + ln) * math.cos(a), cy + (r0 + ln) * math.sin(a)
     ratio = c / mx
     col = DIM if not c else (PAPER if ratio > .75 else GOLD if ratio > .4 else RED)
-    anim = f'<animate attributeName="stroke-dashoffset" from="1" to="0" dur=".5s" begin="{i*0.004:.3f}s"/>' if c else ""
+    anim = ""
     b += (f'<line x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}" stroke="{col}" stroke-width="1.5" stroke-linecap="round"'
           f'{' pathLength="1" stroke-dasharray="1" stroke-dashoffset="0"' if c else ""}>{anim}</line>')
 # month labels
@@ -162,7 +163,7 @@ for i, (date, c) in enumerate(days):
     x = x0 + i * bw
     hh = max(1.2, max_h * (c / mx) ** 0.5) if c else 1.2
     fill = DIM if not c else "url(#bar)"
-    anim = f'<animate attributeName="y" from="{base_y}" to="{base_y-hh:.1f}" dur=".5s" begin="{i*0.006:.3f}s"/><animate attributeName="height" from="0" to="{hh:.1f}" dur=".5s" begin="{i*0.006:.3f}s"/>' if c else ""
+    anim = ""
     b += f'<rect x="{x:.2f}" y="{base_y-hh:.1f}" width="{max(bw-0.5,0.8):.2f}" height="{hh:.1f}" fill="{fill}">{anim}</rect>'
     if c / mx > .7:
         b += f'<rect x="{x:.2f}" y="{base_y-hh-2:.1f}" width="{max(bw-0.5,0.8):.2f}" height="2" fill="{PAPER}"/>'
@@ -208,8 +209,7 @@ for wi, wk_ in enumerate(cal["weeks"]):
     for d in ds:
         c = d["contributionCount"]; lv = level(c)
         x = gx0 + wi * gp; y = gy0 + d["weekday"] * gp
-        b += (f'<rect x="{x:.1f}" y="{y:.1f}" width="{gs}" height="{gs}" rx="2.5" fill="{RAMP[lv]}">'
-              f'<animate attributeName="opacity" from="0" to="1" dur=".35s" begin="{wi*0.03:.2f}s"/></rect>')
+        b += f'<rect x="{x:.1f}" y="{y:.1f}" width="{gs}" height="{gs}" rx="2.5" fill="{RAMP[lv]}"/>'
 last = cal["weeks"][-1]["contributionDays"][-1]
 lx_, ly_ = gx0 + (len(cal["weeks"]) - 1) * gp, gy0 + last["weekday"] * gp
 b += f'<rect x="{lx_-2:.1f}" y="{ly_-2:.1f}" width="{gs+4}" height="{gs+4}" rx="4" fill="none" stroke="{RED}" stroke-width="1.5"><animate attributeName="opacity" values="1;0;1" dur="1.6s" repeatCount="indefinite"/></rect>'
@@ -249,12 +249,24 @@ if ltot:
 stamp = datetime.now(timezone.utc).strftime("%d %b %Y %H:%M UTC").upper()
 b += f'<text x="{W-34}" y="{H-16}" text-anchor="end" font-family="{F}" font-weight="600" font-size="9.5" fill="{GREY}" letter-spacing="1.5">SOURCE: GITHUB GRAPHQL API  /  UPDATED {stamp}</text>'
 
+
+def header_group():
+    return (f'<rect width="{W}" height="{HDR}" fill="{INK}"/><rect width="{W}" height="{HDR}" fill="url(#dots)"/>'
+            f'<polygon points="0,0 120,0 96,{HDR} 0,{HDR}" fill="{RED}"/>'
+            f'<text x="26" y="48" font-family="{F}" font-size="38" font-weight="800" fill="#0a0a0f">03</text>'
+            f'<text x="146" y="34" font-family="{F}" font-size="26" font-weight="800" fill="{PAPER}" letter-spacing="2">GITHUB ACTIVITY</text>'
+            f'<text x="147" y="56" font-family="{F}" font-size="12" font-weight="500" fill="{GREY}" letter-spacing="2">LIVE CONTRIBUTIONS FROM THE GITHUB API</text>'
+            f'<line x1="146" y1="{HDR-1}" x2="{W}" y2="{HDR-1}" stroke="{RED}" stroke-width="2"/>')
 FADE = ""
 if THEME == "dark":
-    FADE = (f'<filter id="fbg" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="4.5"/></filter>'
-            f'<mask id="fmg" maskUnits="userSpaceOnUse" x="0" y="0" width="{W}" height="{H}"><rect x="9" y="9" width="{W-18}" height="{H-18}" fill="#fff" filter="url(#fbg)"/></mask>')
-    b = f'<g mask="url(#fmg)">{b}</g>'
-svg = f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="Live GitHub contribution chart"><defs>{FONTCSS}{dots}{FADE}</defs>{b}</svg>'
+    fx, fy = 14 / W, 14 / H
+    FADE = (f'<linearGradient id="gxg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000"/><stop offset="{fx:.4f}" stop-color="#fff"/><stop offset="{1-fx:.4f}" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>'
+            f'<linearGradient id="gyg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000"/><stop offset="{fy:.4f}" stop-color="#fff"/><stop offset="{1-fy:.4f}" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>'
+            f'<mask id="mhg" maskUnits="userSpaceOnUse" x="0" y="0" width="{W}" height="{H}"><rect width="{W}" height="{H}" fill="url(#gxg)"/></mask>'
+            f'<mask id="mvg" maskUnits="userSpaceOnUse" x="0" y="0" width="{W}" height="{H}"><rect width="{W}" height="{H}" fill="url(#gyg)"/></mask>')
+    b = f'<g mask="url(#mvg)"><g mask="url(#mhg)">{b}</g></g>'
+b = header_group() + f'<g transform="translate(0,{HDR})">{b}</g>'
+svg = f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H+HDR}" viewBox="0 0 {W} {H+HDR}" role="img" aria-label="Live GitHub contribution chart"><defs>{FONTCSS}{dots}{FADE}</defs>{b}</svg>'
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
 open(OUT, "w", encoding="utf-8").write(svg)
 print("wrote", os.path.normpath(OUT), "| total", cal["totalContributions"], "commits", cc["totalCommitContributions"], "PRs", cc["totalPullRequestContributions"], "issues", cc["totalIssueContributions"], "streak", streak, longest)

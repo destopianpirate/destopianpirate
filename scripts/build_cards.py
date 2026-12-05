@@ -42,9 +42,15 @@ def icon(slug, color, x, y, size):
     col = PAPER if color.upper() in ("#000000", "#000020", "#003B57") else color
     return f'<path transform="translate({x},{y}) scale({size/24:.4f})" fill="{col}" d="{d}"/>'
 
-def fade_defs(mid, w, h, inset=9, sd=4.5):
-    return (f'<filter id="fb{mid}" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="{sd}"/></filter>'
-            f'<mask id="fm{mid}" maskUnits="userSpaceOnUse" x="0" y="0" width="{w}" height="{h}"><rect x="{inset}" y="{inset}" width="{w-2*inset}" height="{h-2*inset}" fill="#fff" filter="url(#fb{mid})"/></mask>')
+def fade_defs(mid, w, h, inset=14):
+    fx = inset / w; fy = inset / h
+    return (f'<linearGradient id="gx{mid}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000"/><stop offset="{fx:.4f}" stop-color="#fff"/><stop offset="{1-fx:.4f}" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>'
+            f'<linearGradient id="gy{mid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000"/><stop offset="{fy:.4f}" stop-color="#fff"/><stop offset="{1-fy:.4f}" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>'
+            f'<mask id="mh{mid}" maskUnits="userSpaceOnUse" x="0" y="0" width="{w}" height="{h}"><rect width="{w}" height="{h}" fill="url(#gx{mid})"/></mask>'
+            f'<mask id="mv{mid}" maskUnits="userSpaceOnUse" x="0" y="0" width="{w}" height="{h}"><rect width="{w}" height="{h}" fill="url(#gy{mid})"/></mask>')
+
+def fade_wrap(mid, content):
+    return f'<g mask="url(#mv{mid})"><g mask="url(#mh{mid})">{content}</g></g>'
 
 def svg(w, h, body, defs=""):
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img">'
@@ -158,7 +164,7 @@ def quest(i, q):
 </text><animate attributeName="opacity" values="1;.55;1" dur="3.4s" repeatCount="indefinite"/></g>
 '''
     if THEME == "dark":
-        body = f'<g mask="url(#fmq)">{body}</g>'; extra += fade_defs("q", W, H)
+        body = fade_wrap("q", body); extra += fade_defs("q", W, H)
     save(f"quest-{i+1:02d}.svg", svg(W, H, body, dots + extra))
 for i, q in enumerate(quests): quest(i, q)
 print("cards updated:", THEME)
