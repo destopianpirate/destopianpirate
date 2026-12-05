@@ -1,39 +1,66 @@
+<!-- banner -->
 <p align="center">
-  <img src="profile.png" width="170" alt="Ayush Singh"/>
-</p>
-
-<h1 align="center">Hey, I'm destopianpirate 👋</h1>
-
-<p align="center">
-  Student developer building AI tools, full-stack apps and developer infrastructure.<br/>
-  Based at IIT Gandhinagar.
+  <img src="https://capsule-render.vercel.app/api?type=waving&height=200&color=0:0f2027,50:203a43,100:2c5364&text=Ayush%20Singh&fontColor=ffffff&fontSize=60&fontAlignY=38&desc=B.Tech%20AI%20%C2%B7%20IIT%20Gandhinagar&descAlignY=58&descSize=18&animation=fadeIn" alt="Ayush Singh"/>
 </p>
 
 <p align="center">
-  <a href="https://destopianpirate.github.io"><img src="https://img.shields.io/badge/Portfolio-destopianpirate.github.io-black?style=for-the-badge&logo=githubpages&logoColor=white" alt="Portfolio"/></a>
-  <img src="https://komarev.com/ghpvc/?username=destopianpirate&style=for-the-badge&color=blue" alt="Profile views"/>
+  <img src="profile.png" width="150" alt="Ayush Singh" style="border-radius:50%"/>
+</p>
+
+<p align="center">
+  <a href="https://github.com/destopianpirate/destopianpirate">
+    <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=20&pause=1200&color=38BDF8&center=true&vCenter=true&width=620&lines=Building+AI+tools+%26+developer+infrastructure;Full-stack+apps+%7C+Edge+AI+%7C+Computer+Vision;Student+%40+IIT+Gandhinagar;Always+shipping+something+new" alt="Typing intro"/>
+  </a>
+</p>
+
+<p align="center">
+  <a href="https://destopianpirate.github.io"><img src="https://img.shields.io/badge/Portfolio-visit-0ea5e9?style=for-the-badge&logo=githubpages&logoColor=white" alt="Portfolio"/></a>
+  <a href="https://github.com/destopianpirate"><img src="https://img.shields.io/github/followers/destopianpirate?label=Followers&style=for-the-badge&logo=github&color=181717" alt="Followers"/></a>
+  <img src="https://komarev.com/ghpvc/?username=destopianpirate&label=Profile+views&style=for-the-badge&color=0ea5e9" alt="Profile views"/>
 </p>
 
 ---
 
-### 🔭 What I'm working on
+## 👨‍💻 About me
 
-- **Octrops Code**: a privacy-first AI coding assistant for VS Code with a multi-provider LLM gateway
-- **CloudForge**: a Backend-as-a-Service platform with serverless SQLite and a custom storage daemon
-- **Manthan (SCIF)**: a societal innovation platform built for Smart India Hackathon
+```python
+class AyushSingh:
+    role     = "B.Tech in Artificial Intelligence @ IIT Gandhinagar"
+    focus    = ["AI / ML", "Systems Engineering", "Full-Stack Web"]
+    building = ["Octrops Code", "CloudForge", "Manthan (SCIF)"]
+    loves    = ["Edge AI", "Clean UI", "Zero-cost infrastructure"]
 
-### 🚀 Featured projects
+    def say_hi(self):
+        return "Let's build something great together."
+```
 
-| Project | What it is | Stack |
-| --- | --- | --- |
-| [Octrops Code](https://github.com/destopianpirate/destopian-octrops) | AI coding assistant for VS Code, 17+ LLM providers, zero telemetry | TypeScript, Node.js, Gemini |
-| [Manthan](https://github.com/destopianpirate/scif_b) | Crowdsourced societal challenges, AI triage, R&D lab matching | Next.js, Supabase, Tailwind |
-| [QS IITGN](https://github.com/destopianpirate/qs_iitgn) | Quizzing Society platform with daily trivia and a PWA | JavaScript, GSAP |
-| [AcadX](https://stuiit.vercel.app) | Student workspace: timetable, GPA and attendance tracking | React, Vite |
-| [AssignmentAI](https://asignmentai.vercel.app) | Vision-capable assignment solver and tutor | React, Gemini, Python |
-| [FamShield](https://github.com/destopianpirate) | Family safety app with real-time location and remote commands | React Native, Firebase |
+<table align="center">
+  <tr>
+    <td align="center" width="33%"><h3>🧠 AI / ML</h3>Neural networks, vision OCR systems and generative study intelligence</td>
+    <td align="center" width="33%"><h3>⚙️ Systems</h3>Containerized pipelines, serverless databases and automated DevOps</td>
+    <td align="center" width="33%"><h3>🌐 Full-Stack Web</h3>Glassmorphic interfaces backed by scalable services</td>
+  </tr>
+</table>
 
-### 🛠️ Tech stack
+## 🚀 Featured projects
+
+<p align="center">
+  <a href="https://github.com/destopianpirate/destopian-octrops"><img src="https://github-readme-stats.vercel.app/api/pin/?username=destopianpirate&repo=destopian-octrops&theme=tokyonight&hide_border=true" width="49%"/></a>
+  <a href="https://github.com/destopianpirate/scif_b"><img src="https://github-readme-stats.vercel.app/api/pin/?username=destopianpirate&repo=scif_b&theme=tokyonight&hide_border=true" width="49%"/></a>
+  <a href="https://github.com/destopianpirate/qs_iitgn"><img src="https://github-readme-stats.vercel.app/api/pin/?username=destopianpirate&repo=qs_iitgn&theme=tokyonight&hide_border=true" width="49%"/></a>
+</p>
+
+| | Project | What it does | Stack |
+| :-: | --- | --- | --- |
+| 🤖 | [**Octrops Code**](https://octrops.vercel.app) | Privacy-first AI coding assistant for VS Code, 17+ LLM providers, zero telemetry | `TypeScript` `Node.js` `Gemini` |
+| ☁️ | [**CloudForge**](https://cloudforge-frontend-psi.vercel.app) | BaaS with serverless SQLite, auto-hibernation and a custom storage daemon | `Python` `FastAPI` `Docker` `React` |
+| 🏛️ | [**Manthan (SCIF)**](https://github.com/destopianpirate/scif_b) | Societal innovation platform for Smart India Hackathon | `Next.js` `Supabase` `Tailwind` |
+| 🎓 | [**AcadX**](https://stuiit.vercel.app) | Student workspace: timetable, GPA and attendance tracking | `React` `Vite` |
+| 🧩 | [**QS IITGN**](https://destopianpirate.github.io/qs_iitgn/) | Quizzing Society platform with daily trivia and a PWA | `JavaScript` `GSAP` |
+| 📝 | [**AssignmentAI**](https://asignmentai.vercel.app) | Vision-capable assignment solver and AI tutor | `React` `Gemini` `Python` |
+| 🛡️ | **FamShield** | Family safety app with live location and remote commands | `React Native` `Firebase` |
+
+## 🛠️ Tech stack
 
 <p align="center">
   <b>Programming Languages</b><br/>
@@ -60,16 +87,24 @@
   <img src="https://cdn.simpleicons.org/docker/2496ED" width="40" height="40" alt="Docker" title="Docker"/>&nbsp;&nbsp;<img src="https://cdn.simpleicons.org/googlecloud/4285F4" width="40" height="40" alt="Google Cloud" title="Google Cloud"/>&nbsp;&nbsp;<img src="https://cdn.simpleicons.org/github/8B949E" width="40" height="40" alt="GitHub" title="GitHub"/>&nbsp;&nbsp;<img src="https://cdn.simpleicons.org/vercel/8B949E" width="40" height="40" alt="Vercel" title="Vercel"/>&nbsp;&nbsp;<img src="https://cdn.simpleicons.org/render/8B949E" width="40" height="40" alt="Render" title="Render"/>&nbsp;&nbsp;<img src="https://cdn.simpleicons.org/netlify/00AD9F" width="40" height="40" alt="Netlify" title="Netlify"/>&nbsp;&nbsp;<img src="https://cdn.simpleicons.org/n8n/FF6C37" width="40" height="40" alt="n8n" title="n8n"/>
 </p>
 
-### 📊 GitHub stats
+## 📊 GitHub stats
 
 <p align="center">
-  <img height="170" src="https://github-readme-stats.vercel.app/api?username=destopianpirate&show_icons=true&theme=tokyonight&hide_border=true"/>
+  <img height="170" src="https://github-readme-stats.vercel.app/api?username=destopianpirate&show_icons=true&theme=tokyonight&hide_border=true&include_all_commits=true&count_private=true"/>
   <img height="170" src="https://github-readme-stats.vercel.app/api/top-langs/?username=destopianpirate&layout=compact&theme=tokyonight&hide_border=true"/>
 </p>
-
-### 📫 Find me
-
-<p>
-  <a href="https://destopianpirate.github.io"><img src="https://img.shields.io/badge/Portfolio-222?style=flat-square&logo=githubpages&logoColor=white"/></a>
-  <a href="https://github.com/destopianpirate"><img src="https://img.shields.io/badge/GitHub-181717?style=flat-square&logo=github&logoColor=white"/></a>
+<p align="center">
+  <img src="https://streak-stats.demolab.com?user=destopianpirate&theme=tokyonight&hide_border=true" height="170"/>
 </p>
+<p align="center">
+  <img src="https://github-readme-activity-graph.vercel.app/graph?username=destopianpirate&theme=tokyo-night&hide_border=true&area=true" width="95%"/>
+</p>
+
+## 📫 Connect
+
+<p align="center">
+  <a href="https://destopianpirate.github.io"><img src="https://img.shields.io/badge/Portfolio-0ea5e9?style=for-the-badge&logo=githubpages&logoColor=white"/></a>
+  <a href="https://github.com/destopianpirate"><img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white"/></a>
+</p>
+
+<img src="https://capsule-render.vercel.app/api?type=waving&height=100&color=0:2c5364,100:0f2027&section=footer" width="100%"/>
