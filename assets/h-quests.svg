@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="900" height="70" viewBox="0 0 900 70" role="img"><defs><pattern id="dots" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle cx="2" cy="2" r="1.1" fill="#f4f1ea" opacity=".16"/></pattern></defs>
 <rect width="900" height="70" fill="#0a0a0f"/><rect width="900" height="70" fill="url(#dots)"/>
 <polygon points="0,0 120,0 96,70 0,70" fill="#e63946"/>
-<text x="26" y="48" font-family="'Arial Black','Impact','Segoe UI',Arial,sans-serif" font-size="38" font-weight="900" fill="#0a0a0f">03</text>
+<text x="26" y="48" font-family="'Arial Black','Impact','Segoe UI',Arial,sans-serif" font-size="38" font-weight="900" fill="#0a0a0f">01</text>
 <text x="146" y="34" font-family="'Arial Black','Impact','Segoe UI',Arial,sans-serif" font-size="26" font-weight="900" fill="#f4f1ea" letter-spacing="2">QUEST LOG</text>
 <text x="147" y="56" font-family="'Consolas','Courier New',monospace" font-size="12" fill="#8d8d9b" letter-spacing="2">MISSIONS COMPLETED AND IN PROGRESS</text>
 <line x1="146" y1="69" x2="900" y2="69" stroke="#e63946" stroke-width="2">
