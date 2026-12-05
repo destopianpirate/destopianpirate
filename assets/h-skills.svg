@@ -2,8 +2,8 @@
 <rect width="900" height="70" fill="#0a0a0f"/><rect width="900" height="70" fill="url(#dots)"/>
 <polygon points="0,0 120,0 96,70 0,70" fill="#e63946"/>
 <text x="26" y="48" font-family="'Plus Jakarta Sans','Segoe UI',Helvetica,Arial,sans-serif" font-size="38" font-weight="900" fill="#0a0a0f">02</text>
-<text x="146" y="34" font-family="'Plus Jakarta Sans','Segoe UI',Helvetica,Arial,sans-serif" font-size="26" font-weight="900" fill="#f4f1ea" letter-spacing="2">SKILL INVENTORY</text>
-<text x="147" y="56" font-family="'Plus Jakarta Sans','Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8d8d9b" letter-spacing="2">TOOLS EQUIPPED</text>
+<text x="146" y="34" font-family="'Plus Jakarta Sans','Segoe UI',Helvetica,Arial,sans-serif" font-size="26" font-weight="900" fill="#f4f1ea" letter-spacing="2">TECH STACK</text>
+<text x="147" y="56" font-family="'Plus Jakarta Sans','Segoe UI',Helvetica,Arial,sans-serif" font-size="12" fill="#8d8d9b" letter-spacing="2">LANGUAGES, FRAMEWORKS AND TOOLS I WORK WITH</text>
 <line x1="146" y1="69" x2="900" y2="69" stroke="#e63946" stroke-width="2">
 <animate attributeName="x2" from="146" to="900" dur="1.2s" fill="freeze"/></line>
 </svg>
