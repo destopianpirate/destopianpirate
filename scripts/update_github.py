@@ -101,7 +101,7 @@ tw, th, g = 124, 112, 10
 tx0 = 490; ty0 = cy - (2 * th + g) // 2 - 18
 for i, (lab, val) in enumerate(tiles):
     x = tx0 + (i % 3) * (tw + g); y = ty0 + (i // 3) * (th + g)
-    b += f'<rect x="{x}" y="{y}" width="{tw}" height="{th}" fill="{PANEL}" stroke="{DIM}" stroke-width="2"/><rect x="{x}" y="{y}" width="6" height="{th}" fill="{RED if i < 3 else GOLD}"/>'
+    b += f'<rect x="{x}" y="{y}" width="{tw}" height="{th}" fill="{PANEL}" stroke="{DIM}" stroke-width="2"/>'
     b += f'<text x="{x+20}" y="{y+64}" font-family="{F}" font-weight="800" font-size="40" fill="{GOLD if i < 3 else PAPER}">{val}</text>'
     b += f'<text x="{x+20}" y="{y+90}" font-family="{F}" font-weight="700" font-size="9" fill="{GREY}" letter-spacing="0.8">{lab}</text>'
 bd = datetime.strptime(best_date, "%Y-%m-%d").strftime("%d %b %Y").upper()
