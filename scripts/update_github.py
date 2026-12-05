@@ -48,37 +48,35 @@ def fetch():
     return d["data"]["user"]["contributionsCollection"]
 
 
-# ---- overall languages (private repos included when a token is available) ----
-SNAP = os.path.join(HERE, "overall_languages.json")
+# ---- overall languages ----
+# With PROFILE_TOKEN (read-only, Actions secret) every repo you own is counted,
+# private ones included. Only language byte totals are kept: no repo names,
+# code or commit messages are ever read into the output. Without the token it
+# falls back to public repos only and says so on the card.
 def rest(path, tok):
-    req = urllib.request.Request("https://api.github.com" + path, headers={"Authorization": f"Bearer {tok}", "Accept": "application/vnd.github+json", "User-Agent": "profile-readme"})
+    req = urllib.request.Request("https://api.github.com" + path, headers={"Authorization": f"Bearer {tok}", "Accept": "application/vnd.github+json", "User-Agent": "profile-readme"} if tok else {"Accept": "application/vnd.github+json", "User-Agent": "profile-readme"})
     with urllib.request.urlopen(req, timeout=30) as r:
         return json.load(r)
 
 def overall_languages():
-    """PROFILE_TOKEN (Actions secret) or WITH_PRIVATE=1 (local gh login) reads every
-    repo you own, private included, and keeps only language byte totals."""
     tok = os.environ.get("PROFILE_TOKEN") or (token() if os.environ.get("WITH_PRIVATE") else None)
-    if tok:
-        totals, page, n = {}, 1, 0
-        while True:
-            batch = rest(f"/user/repos?affiliation=owner&per_page=100&page={page}", tok)
-            if not batch: break
-            for r in batch:
-                if r["fork"]: continue
-                n += 1
-                try:
-                    for k, v in rest(f"/repos/{r['full_name']}/languages", tok).items(): totals[k] = totals.get(k, 0) + v
-                except Exception:
-                    pass
-            page += 1
-        data = {"repos": n, "bytes": totals, "live": True, "at": datetime.now(timezone.utc).isoformat()}
-        json.dump(data, open(SNAP, "w"), indent=1)
-        return data
-    try:
-        d = json.load(open(SNAP)); d["live"] = False; return d
-    except Exception:
-        return {"repos": 0, "bytes": {}, "live": False}
+    private = bool(tok)
+    tok = tok or token()
+    totals, page, n = {}, 1, 0
+    path = "/user/repos?affiliation=owner" if private else f"/users/{USER}/repos?type=owner"
+    while True:
+        batch = rest(f"{path}&per_page=100&page={page}" if "?" in path else f"{path}?per_page=100&page={page}", tok)
+        if not batch: break
+        for r in batch:
+            if r["fork"]: continue
+            if not private and r.get("private"): continue
+            n += 1
+            try:
+                for k, v in rest(f"/repos/{r['full_name']}/languages", tok).items(): totals[k] = totals.get(k, 0) + v
+            except Exception:
+                pass
+        page += 1
+    return {"repos": n, "bytes": totals, "live": True, "private": private}
 
 cc = fetch()
 LANG = overall_languages()
@@ -230,7 +228,8 @@ if ltot:
     other = ltot - sum(v for _, v in shown)
     if other / ltot >= .015: shown.append(("Other", other))
     b += f'<text x="34" y="{ly}" font-family="{F}" font-weight="700" font-size="11" fill="{RED}" letter-spacing="3">OVERALL LANGUAGES</text>'
-    note = f'ALL {LANG.get("repos", 0)} REPOS, PRIVATE INCLUDED' + ("" if LANG.get("live") else "  /  SNAPSHOT")
+    note = f'ALL {LANG.get("repos", 0)} REPOS, PRIVATE INCLUDED' if LANG.get("private") else f'{LANG.get("repos", 0)} PUBLIC REPOS ONLY'
+    note += "  /  LIVE"
     b += f'<text x="{W-34}" y="{ly}" text-anchor="end" font-family="{F}" font-weight="700" font-size="10" fill="{GREY}" letter-spacing="1.5">{note}</text>'
     bx = 34.0; bwid = W - 68
     for i, (k, v) in enumerate(shown):
