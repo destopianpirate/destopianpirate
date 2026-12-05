@@ -21,7 +21,7 @@
 
 ---
 
-## 👨‍💻 About me
+## About me
 
 ```python
 class AyushSingh:
@@ -36,13 +36,13 @@ class AyushSingh:
 
 <table align="center">
   <tr>
-    <td align="center" width="33%"><h3>🧠 AI / ML</h3>Neural networks, vision OCR systems and generative study intelligence</td>
-    <td align="center" width="33%"><h3>⚙️ Systems</h3>Containerized pipelines, serverless databases and automated DevOps</td>
-    <td align="center" width="33%"><h3>🌐 Full-Stack Web</h3>Glassmorphic interfaces backed by scalable services</td>
+    <td align="center" width="33%"><h3>AI / ML</h3>Neural networks, vision OCR systems and generative study intelligence</td>
+    <td align="center" width="33%"><h3>Systems</h3>Containerized pipelines, serverless databases and automated DevOps</td>
+    <td align="center" width="33%"><h3>Full-Stack Web</h3>Glassmorphic interfaces backed by scalable services</td>
   </tr>
 </table>
 
-## 🚀 Featured projects
+## Featured projects
 
 <p align="center">
   <a href="https://github.com/destopianpirate/destopian-octrops"><img src="https://github-readme-stats.vercel.app/api/pin/?username=destopianpirate&repo=destopian-octrops&theme=tokyonight&hide_border=true" width="49%"/></a>
@@ -50,17 +50,17 @@ class AyushSingh:
   <a href="https://github.com/destopianpirate/qs_iitgn"><img src="https://github-readme-stats.vercel.app/api/pin/?username=destopianpirate&repo=qs_iitgn&theme=tokyonight&hide_border=true" width="49%"/></a>
 </p>
 
-| | Project | What it does | Stack |
-| :-: | --- | --- | --- |
-| 🤖 | [**Octrops Code**](https://octrops.vercel.app) | Privacy-first AI coding assistant for VS Code, 17+ LLM providers, zero telemetry | `TypeScript` `Node.js` `Gemini` |
-| ☁️ | [**CloudForge**](https://cloudforge-frontend-psi.vercel.app) | BaaS with serverless SQLite, auto-hibernation and a custom storage daemon | `Python` `FastAPI` `Docker` `React` |
-| 🏛️ | [**Manthan (SCIF)**](https://github.com/destopianpirate/scif_b) | Societal innovation platform for Smart India Hackathon | `Next.js` `Supabase` `Tailwind` |
-| 🎓 | [**AcadX**](https://stuiit.vercel.app) | Student workspace: timetable, GPA and attendance tracking | `React` `Vite` |
-| 🧩 | [**QS IITGN**](https://destopianpirate.github.io/qs_iitgn/) | Quizzing Society platform with daily trivia and a PWA | `JavaScript` `GSAP` |
-| 📝 | [**AssignmentAI**](https://asignmentai.vercel.app) | Vision-capable assignment solver and AI tutor | `React` `Gemini` `Python` |
-| 🛡️ | **FamShield** | Family safety app with live location and remote commands | `React Native` `Firebase` |
+| Project | What it does | Stack |
+| --- | --- | --- |
+| [**Octrops Code**](https://octrops.vercel.app) | Privacy-first AI coding assistant for VS Code, 17+ LLM providers, zero telemetry | `TypeScript` `Node.js` `Gemini` |
+| [**CloudForge**](https://cloudforge-frontend-psi.vercel.app) | BaaS with serverless SQLite, auto-hibernation and a custom storage daemon | `Python` `FastAPI` `Docker` `React` |
+| [**Manthan (SCIF)**](https://github.com/destopianpirate/scif_b) | Societal innovation platform for Smart India Hackathon | `Next.js` `Supabase` `Tailwind` |
+| [**AcadX**](https://stuiit.vercel.app) | Student workspace: timetable, GPA and attendance tracking | `React` `Vite` |
+| [**QS IITGN**](https://destopianpirate.github.io/qs_iitgn/) | Quizzing Society platform with daily trivia and a PWA | `JavaScript` `GSAP` |
+| [**AssignmentAI**](https://asignmentai.vercel.app) | Vision-capable assignment solver and AI tutor | `React` `Gemini` `Python` |
+| **FamShield** | Family safety app with live location and remote commands | `React Native` `Firebase` |
 
-## 🛠️ Tech stack
+## Tech stack
 
 <p align="center">
   <b>Programming Languages</b><br/>
@@ -87,7 +87,7 @@ class AyushSingh:
   <img src="https://cdn.simpleicons.org/docker/2496ED" width="40" height="40" alt="Docker" title="Docker"/>&nbsp;&nbsp;<img src="https://cdn.simpleicons.org/googlecloud/4285F4" width="40" height="40" alt="Google Cloud" title="Google Cloud"/>&nbsp;&nbsp;<img src="https://cdn.simpleicons.org/github/8B949E" width="40" height="40" alt="GitHub" title="GitHub"/>&nbsp;&nbsp;<img src="https://cdn.simpleicons.org/vercel/8B949E" width="40" height="40" alt="Vercel" title="Vercel"/>&nbsp;&nbsp;<img src="https://cdn.simpleicons.org/render/8B949E" width="40" height="40" alt="Render" title="Render"/>&nbsp;&nbsp;<img src="https://cdn.simpleicons.org/netlify/00AD9F" width="40" height="40" alt="Netlify" title="Netlify"/>&nbsp;&nbsp;<img src="https://cdn.simpleicons.org/n8n/FF6C37" width="40" height="40" alt="n8n" title="n8n"/>
 </p>
 
-## 📊 GitHub stats
+## GitHub stats
 
 <p align="center">
   <img height="170" src="https://github-readme-stats.vercel.app/api?username=destopianpirate&show_icons=true&theme=tokyonight&hide_border=true&include_all_commits=true&count_private=true"/>
@@ -100,7 +100,7 @@ class AyushSingh:
   <img src="https://github-readme-activity-graph.vercel.app/graph?username=destopianpirate&theme=tokyo-night&hide_border=true&area=true" width="95%"/>
 </p>
 
-## 📫 Connect
+## Connect
 
 <p align="center">
   <a href="https://destopianpirate.github.io"><img src="https://img.shields.io/badge/Portfolio-0ea5e9?style=for-the-badge&logo=githubpages&logoColor=white"/></a>
