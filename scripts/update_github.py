@@ -10,9 +10,10 @@ from datetime import datetime, timezone
 USER = os.environ.get("GH_USER", "destopianpirate")
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets", "github.svg")
 INK, PANEL, PAPER, RED, GOLD, GREY, DIM = "#0a0a0f", "#13131c", "#f4f1ea", "#e63946", "#f4c542", "#8d8d9b", "#2a2a38"
-SANS = "'Arial Black','Impact','Segoe UI',Arial,sans-serif"
-BODY = "'Segoe UI',Helvetica,Arial,sans-serif"
-MONO = "'Consolas','Courier New',monospace"
+SANS = BODY = MONO = "'Plus Jakarta Sans','Segoe UI',Helvetica,Arial,sans-serif"
+import base64
+_font = base64.b64encode(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "PlusJakartaSans-subset.woff2"), "rb").read()).decode()
+FONTCSS = f"<style>@font-face{{font-family:'Plus Jakarta Sans';src:url(data:font/woff2;base64,{_font}) format('woff2');font-weight:200 800;font-style:normal}}</style>"
 esc = html.escape
 
 def token():
@@ -63,7 +64,7 @@ tiles = [("PUBLIC REPOS", user["public_repos"]), ("FOLLOWERS", user["followers"]
 for i, (lab, val) in enumerate(tiles):
     x = 28 + (i % 2) * 150; y = 30 + (i // 2) * 96
     b += f'<rect x="{x}" y="{y}" width="140" height="86" fill="{INK}" stroke="{DIM}" stroke-width="2"/><rect x="{x}" y="{y}" width="6" height="86" fill="{RED}"/>'
-    b += f'<text x="{x+20}" y="{y+50}" font-family="{SANS}" font-size="34" fill="{GOLD}">{val}</text>'
+    b += f'<text x="{x+20}" y="{y+50}" font-family="{SANS}" font-weight="800" font-size="34" fill="{GOLD}">{val}</text>'
     b += f'<text x="{x+20}" y="{y+70}" font-family="{MONO}" font-size="10" fill="{GREY}" letter-spacing="1">{lab}</text>'
 
 b += f'<text x="28" y="240" font-family="{MONO}" font-size="12" font-weight="bold" fill="{RED}" letter-spacing="3">TOP LANGUAGES</text>'
@@ -80,13 +81,13 @@ b += f'<text x="360" y="44" font-family="{MONO}" font-size="12" font-weight="bol
 for i, (name, msg, when) in enumerate(latest):
     y = 62 + i * 58
     b += f'<rect x="360" y="{y}" width="510" height="48" fill="{INK}" stroke="{DIM}" stroke-width="2"/><rect x="360" y="{y}" width="6" height="48" fill="{GOLD}"/>'
-    b += f'<text x="380" y="{y+20}" font-family="{SANS}" font-size="14" fill="{PAPER}">{esc(clip(name, 30).upper())}</text>'
+    b += f'<text x="380" y="{y+20}" font-family="{SANS}" font-weight="800" font-size="14" fill="{PAPER}">{esc(clip(name, 30).upper())}</text>'
     b += f'<text x="380" y="{y+38}" font-family="{BODY}" font-size="12" fill="{GREY}">{esc(clip(msg, 62))}</text>'
     b += f'<text x="858" y="{y+20}" text-anchor="end" font-family="{MONO}" font-size="11" fill="{GOLD}">{ago(when)}</text>'
 stamp = datetime.now(timezone.utc).strftime("%d %b %Y %H:%M UTC").upper()
 b += f'<text x="{W-30}" y="{H-18}" text-anchor="end" font-family="{MONO}" font-size="10" fill="{GREY}" letter-spacing="1">DATA: api.github.com  |  UPDATED {stamp}</text>'
 
-svg = f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="Live GitHub data"><defs>{dots}</defs>{b}</svg>'
+svg = f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="Live GitHub data"><defs>{FONTCSS}{dots}</defs>{b}</svg>'
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
 open(OUT, "w", encoding="utf-8").write(svg)
 print("wrote", os.path.normpath(OUT), "| repos", user["public_repos"], "stars", stars, "langs", langs)

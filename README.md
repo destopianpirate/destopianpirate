@@ -17,7 +17,7 @@
   </tr>
   <tr>
     <td><img src="assets/quest-03.svg" width="440" alt="OcAWR"/></td>
-    <td><a href="https://es335.vercel.app"><img src="assets/quest-04.svg" width="440" alt="ES335 Churn Predictor"/></a></td>
+    <td><a href="https://es335.vercel.app"><img src="assets/quest-04.svg" width="440" alt="Churn Predictor"/></a></td>
   </tr>
   <tr>
     <td><img src="assets/quest-05.svg" width="440" alt="Cura"/></td>
