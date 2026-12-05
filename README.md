@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="profile.png" width="170" alt="Ayush Singh"/>
+</p>
+
 <h1 align="center">Hey, I'm destopianpirate 👋</h1>
 
 <p align="center">
@@ -31,20 +35,29 @@
 
 ### 🛠️ Tech stack
 
-<p>
-  <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white"/>
-  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black"/>
-  <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white"/>
-  <img src="https://img.shields.io/badge/C++-00599C?style=flat-square&logo=cplusplus&logoColor=white"/>
-  <img src="https://img.shields.io/badge/React-61DAFB?style=flat-square&logo=react&logoColor=black"/>
-  <img src="https://img.shields.io/badge/Next.js-000000?style=flat-square&logo=nextdotjs&logoColor=white"/>
-  <img src="https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=white"/>
-  <img src="https://img.shields.io/badge/Django-092E20?style=flat-square&logo=django&logoColor=white"/>
-  <img src="https://img.shields.io/badge/Flask-000000?style=flat-square&logo=flask&logoColor=white"/>
-  <img src="https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white"/>
-  <img src="https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white"/>
-  <img src="https://img.shields.io/badge/Supabase-3ECF8E?style=flat-square&logo=supabase&logoColor=white"/>
-  <img src="https://img.shields.io/badge/Firebase-FFCA28?style=flat-square&logo=firebase&logoColor=black"/>
+<p align="center">
+  <b>Programming Languages</b><br/>
+  <img src="https://cdn.simpleicons.org/python/3776AB" width="40" height="40" alt="Python" title="Python"/>&nbsp;&nbsp;<img src="https://cdn.simpleicons.org/javascript/F7DF1E" width="40" height="40" alt="JavaScript" title="JavaScript"/>&nbsp;&nbsp;<img src="https://cdn.simpleicons.org/typescript/3178C6" width="40" height="40" alt="TypeScript" title="TypeScript"/>&nbsp;&nbsp;<img src="https://cdn.simpleicons.org/cplusplus/00599C" width="40" height="40" alt="C++" title="C++"/>
+</p>
+<p align="center">
+  <b>Frontend Development</b><br/>
+  <img src="https://cdn.simpleicons.org/react/61DAFB" width="40" height="40" alt="React" title="React"/>&nbsp;&nbsp;<img src="https://cdn.simpleicons.org/css/1572B6" width="40" height="40" alt="CSS" title="CSS"/>&nbsp;&nbsp;<img src="https://cdn.simpleicons.org/html5/E34F26" width="40" height="40" alt="HTML5" title="HTML5"/>&nbsp;&nbsp;<img src="https://cdn.simpleicons.org/framer/0055FF" width="40" height="40" alt="Framer Motion" title="Framer Motion"/>
+</p>
+<p align="center">
+  <b>Backend & Systems</b><br/>
+  <img src="https://cdn.simpleicons.org/nodedotjs/339933" width="40" height="40" alt="Node.js" title="Node.js"/>&nbsp;&nbsp;<img src="https://cdn.simpleicons.org/django/092E20" width="40" height="40" alt="Django" title="Django"/>&nbsp;&nbsp;<img src="https://cdn.simpleicons.org/flask/8B949E" width="40" height="40" alt="Flask" title="Flask"/>
+</p>
+<p align="center">
+  <b>Databases & Storage</b><br/>
+  <img src="https://cdn.simpleicons.org/supabase/3ECF8E" width="40" height="40" alt="Supabase" title="Supabase"/>&nbsp;&nbsp;<img src="https://cdn.simpleicons.org/firebase/FFCA28" width="40" height="40" alt="Firebase" title="Firebase"/>
+</p>
+<p align="center">
+  <b>Edge AI & Computer Vision</b><br/>
+  <img src="https://cdn.simpleicons.org/pytorch/EE4C2C" width="40" height="40" alt="PyTorch" title="PyTorch"/>&nbsp;&nbsp;<img src="https://cdn.simpleicons.org/tensorflow/FF6F00" width="40" height="40" alt="TensorFlow" title="TensorFlow"/>&nbsp;&nbsp;<img src="https://cdn.simpleicons.org/scikitlearn/F7931E" width="40" height="40" alt="Scikit-Learn" title="Scikit-Learn"/>&nbsp;&nbsp;<img src="https://cdn.simpleicons.org/ultralytics/0071C5" width="40" height="40" alt="YOLOv8" title="YOLOv8"/>&nbsp;&nbsp;<img src="https://cdn.simpleicons.org/huggingface/FFD21E" width="40" height="40" alt="Hugging Face" title="Hugging Face"/>&nbsp;&nbsp;<img src="https://cdn.simpleicons.org/openai/8B949E" width="40" height="40" alt="NLP APIs" title="NLP APIs"/>&nbsp;&nbsp;<img src="https://cdn.simpleicons.org/opencv/5C3EE8" width="40" height="40" alt="OpenCV" title="OpenCV"/>&nbsp;&nbsp;<img src="https://cdn.simpleicons.org/onnx/00529B" width="40" height="40" alt="ONNX" title="ONNX"/>
+</p>
+<p align="center">
+  <b>DevOps & Cloud</b><br/>
+  <img src="https://cdn.simpleicons.org/docker/2496ED" width="40" height="40" alt="Docker" title="Docker"/>&nbsp;&nbsp;<img src="https://cdn.simpleicons.org/googlecloud/4285F4" width="40" height="40" alt="Google Cloud" title="Google Cloud"/>&nbsp;&nbsp;<img src="https://cdn.simpleicons.org/github/8B949E" width="40" height="40" alt="GitHub" title="GitHub"/>&nbsp;&nbsp;<img src="https://cdn.simpleicons.org/vercel/8B949E" width="40" height="40" alt="Vercel" title="Vercel"/>&nbsp;&nbsp;<img src="https://cdn.simpleicons.org/render/8B949E" width="40" height="40" alt="Render" title="Render"/>&nbsp;&nbsp;<img src="https://cdn.simpleicons.org/netlify/00AD9F" width="40" height="40" alt="Netlify" title="Netlify"/>&nbsp;&nbsp;<img src="https://cdn.simpleicons.org/n8n/FF6C37" width="40" height="40" alt="n8n" title="n8n"/>
 </p>
 
 ### 📊 GitHub stats
